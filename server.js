@@ -49,7 +49,7 @@ https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:ge
           contents: [{ role: "user", parts: [{ text: prompt }] }]
         })
       }
-    );
+    ]);
 
     const data = await response.json();
     if (!response.ok) {
