@@ -38,9 +38,9 @@ app.post("/api/ai", async (req, res) => {
     .filter(Boolean)
     .join("\n");
 
-  try {
+    try {
     const response = await fetch(
-https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -49,7 +49,8 @@ https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:ge
           contents: [{ role: "user", parts: [{ text: prompt }] }]
         })
       }
-    ]);
+    );
+
 
     const data = await response.json();
     if (!response.ok) {
