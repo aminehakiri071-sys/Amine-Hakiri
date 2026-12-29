@@ -324,7 +324,12 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ prompt: text, rules: state.rules })
         });
-        if (!res.ok) throw new Error("API indisponible");
+        if (!res.ok) {
+  const data = await res.json();
+  pushBot(data.error || "Erreur API.");
+  return;
+}
+
         const data = await res.json();
         pushBot(data.reply || "Réponse vide.");
       } catch {
