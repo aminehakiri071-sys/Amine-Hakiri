@@ -84,6 +84,7 @@ app.post('/api/gmail', async (req, res) => {
     const clientId = process.env.GOOGLE_CLIENT_ID;
     const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
     const refreshToken = process.env.GOOGLE_REFRESH_TOKEN;
+console.log('DEBUG GMAIL:', { hasId: Boolean(clientId), hasSecret: Boolean(clientSecret), hasRefresh: Boolean(refreshToken) });
 
     if (!clientId || !clientSecret) {
       return res.status(500).json({
